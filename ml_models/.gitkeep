@@ -1,0 +1,3 @@
+ml_models/*.joblib
+ml_models/*.json
+ml_models/*.pkl
