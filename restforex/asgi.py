@@ -59,6 +59,7 @@ django_application = (
 )
 
 
+
 application = ProtocolTypeRouter(
 
     {
@@ -81,3 +82,8 @@ application = ProtocolTypeRouter(
     }
 
 )
+
+
+
+
+

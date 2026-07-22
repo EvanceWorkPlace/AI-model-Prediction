@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Forex AI Trading
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/trading.css"
+    >
+
+</head>
+
+<body>
+
+<div class="trading-page">
+
+    <header class="top-bar">
+
+        <h1>
+            Forex AI Agent
+        </h1>
+
+        <div class="market-selector">
+
+            <select id="pairSelect">
+
+                <option>
+                    USD/ZAR
+                </option>
+
+                <option>
+                    EUR/USD
+                </option>
+
+                <option>
+                    GBP/USD
+                </option>
+
+                <option>
+                    USD/JPY
+                </option>
+
+            </select>
+
+            <select id="timeframeSelect">
+
+                <option value="5m">
+                    5M
+                </option>
+
+                <option
+                    value="15m"
+                    selected
+                >
+                    15M
+                </option>
+
+                <option value="1h">
+                    1H
+                </option>
+
+                <option value="4h">
+                    4H
+                </option>
+
+                <option value="1d">
+                    1D
+                </option>
+
+            </select>
+
+        </div>
+
+    </header>
+
+
+    <section class="market-status">
+
+        <div>
+
+            <span>
+                Pair
+            </span>
+
+            <strong id="currentPair">
+                USD/ZAR
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Price
+            </span>
+
+            <strong id="currentPrice">
+                --
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Data
+            </span>
+
+            <strong id="dataStatus">
+                Connecting...
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <main>
+
+        <div class="chart-container">
+
+            <canvas
+                id="tradingChart"
+            ></canvas>
+
+        </div>
+
+
+        <section class="indicator-panel">
+
+            <div>
+
+                <span>
+                    EMA 20
+                </span>
+
+                <strong id="ema20">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    RSI
+                </span>
+
+                <strong id="rsi">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    MACD
+                </span>
+
+                <strong id="macd">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    ATR
+                </span>
+
+                <strong id="atr">
+                    --
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <section class="ai-panel">
+
+            <h2>
+                AI Market Analysis
+            </h2>
+
+            <div>
+
+                <span>
+                    Direction
+                </span>
+
+                <strong id="aiDirection">
+                    WAIT
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Confidence
+                </span>
+
+                <strong id="aiConfidence">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Pattern
+                </span>
+
+                <strong id="candlePattern">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Entry
+                </span>
+
+                <strong id="aiEntry">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Stop Loss
+                </span>
+
+                <strong id="aiStopLoss">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Take Profit
+                </span>
+
+                <strong id="aiTakeProfit">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Expected Duration
+                </span>
+
+                <strong id="aiDuration">
+                    --
+                </strong>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/trading.js"></script>
+
+</body>
+
+</html>

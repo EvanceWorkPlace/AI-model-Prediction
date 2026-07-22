@@ -37,9 +37,7 @@ class MarketDataConsumer(
 
             .get(
 
-                "pair",
-
-                "USD-ZAR"
+                "pair"
 
             )
 
@@ -67,9 +65,7 @@ class MarketDataConsumer(
 
             .get(
 
-                "timeframe",
-
-                "15m"
+                "timeframe"
 
             )
 
@@ -79,7 +75,9 @@ class MarketDataConsumer(
 
             f"market_"
 
-            f"{self.pair}_"
+            f"{self.pair.replace('/', '-')}"
+
+            f"_"
 
             f"{self.timeframe}"
 
@@ -104,8 +102,8 @@ class MarketDataConsumer(
                     "type":
                         "connection",
 
-                    "status":
-                        "connected",
+                    "message":
+                        "Connected",
 
                     "pair":
                         self.pair,
@@ -147,11 +145,7 @@ class MarketDataConsumer(
 
             text_data=json.dumps(
 
-                event[
-
-                    "data"
-
-                ]
+                event["data"]
 
             )
 

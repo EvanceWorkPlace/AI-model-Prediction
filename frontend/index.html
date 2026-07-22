@@ -3,3 +3,108 @@
 >
     Market Data: CONNECTING
 </div>
+
+
+
+
+async function loadHistoricalCandles() {
+
+    const url =
+
+        `/api/market-data/candles/` +
+
+        `?pair=${currentPair}` +
+
+        `&timeframe=${currentTimeframe}`;
+
+
+    const response =
+
+        await fetch(
+
+            url
+
+        );
+
+
+    const data =
+
+        await response.json();
+
+
+    const candles =
+
+        data.candles;
+
+
+    candleSeries.setData(
+
+        candles.map(
+
+            candle => ({
+
+                time:
+
+                    Math.floor(
+
+                        new Date(
+
+                            candle.timestamp
+
+                        ).getTime()
+
+                        /
+
+                        1000
+
+                    ),
+
+                open:
+
+                    Number(
+
+                        candle.open
+
+                    ),
+
+                high:
+
+                    Number(
+
+                        candle.high
+
+                    ),
+
+                low:
+
+                    Number(
+
+                        candle.low
+
+                    ),
+
+                close:
+
+                    Number(
+
+                        candle.close
+
+                    )
+
+            })
+
+        )
+
+    );
+
+}
+
+
+
+
+
+
+
+<script
+    src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js">
+</script>

@@ -32,6 +32,7 @@ CELERY_ACCEPT_CONTENT = [
 ]
 
 
+
 CELERY_TASK_SERIALIZER = "json"
 
 
@@ -131,11 +132,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'restforex.wsgi.application'
 
-ASGI_APPLICATION = (
-
-    "config.asgi.application"
-
-)
 
 CHANNEL_LAYERS = {
 
@@ -150,31 +146,33 @@ CHANNEL_LAYERS = {
 
 }
 
-# CHANNEL_LAYERS = {
+CHANNEL_LAYERS = {
 
-#     "default": {
+    "default": {
 
-#         "BACKEND":
+        "BACKEND":
 
-#             "channels_redis."
-#             "core.RedisChannelLayer",
+            "channels_redis.core.RedisChannelLayer",
 
-#         "CONFIG": {
+        "CONFIG": {
 
-#             "hosts": [
+            "hosts": [
 
-#                 (
-#                     "redis://127.0.0.1:6379"
+                (
 
-#                 )
+                    "127.0.0.1",
 
-#             ],
+                    6379
 
-#         },
+                )
 
-#     },
+            ],
 
-# }
+        },
+
+    },
+
+}
 
 
 OPENAI_API_KEY = os.getenv(
